@@ -10,10 +10,13 @@ WIN_LINES = [
 ]
 
 def drawing_board(grid):
-    local_element = 3
-    print("_"*local_element+"game_board"+"_"*local_element)
-    for row in grid:
-        print(row)
+    print("\n   0   1   2")
+    print("  ┌───┬───┬───┐")
+    for i, row in enumerate(grid):
+        print(f"{i} │ {' │ '.join(row)} │")
+        if i < 2:
+            print("  ├───┼───┼───┤")
+    print("  └───┴───┴───┘")
 
 
 def start_game():
@@ -54,12 +57,11 @@ if __name__ == '__main__':
     while True:
         current_player = "X" if cou % 2 else "O"
         ask_move(current_player, board)
-
         drawing_board(board)
+        cou += 1
 
         if check_win(board):
-            answer = input("Would you like to play again?(y/n): ")
-            if answer == "y":
+            if input("Would you like to play again?(y/n): ") == "y":
                 board = start_game()
                 cou = 1
             else:
@@ -72,5 +74,5 @@ if __name__ == '__main__':
                 cou = 1
             else:
                 break
-        cou += 1
+
 # See PyCharm help at https://www.jetbrains.com/help/pycharm/
