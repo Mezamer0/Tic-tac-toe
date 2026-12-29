@@ -26,17 +26,26 @@ def start_game():
 
 
 def make_move(player, grid, x, y):
-    if (0 <= x <= 2) and (0 <= y <= 2) and (grid[x][y] == " "):
-        grid[x][y] = player
-        print(f"Player {player} makes move at {x},{y}")
-    else:
+    if not((0 <= x <= 2) and (0 <= y <= 2)):
+        print("Coordinates must be 0–2. Try again.")
+        return False
+    if grid[x][y] != " ":
         print("That spot is already taken. Try again.")
-        ask_move(player, grid)
+        return False
+    grid[x][y] = player
+    print(f"Player {player} makes move at {x},{y}")
+    return True
+
 
 
 def ask_move(player, grid):
-    x, y = input(f"Player {player}'s turn, choice coordinate: ").split()
-    make_move(player, grid, int(x), int(y))
+    while True:
+        try:
+            x, y = map(int, input(f"Player {player}'s turn, choice coordinate: ").split())
+            if make_move(player, grid, x, y):
+                return
+        except ValueError:
+            print("Wrong input. Try again.")
 
 
 def check_win(grid):
@@ -51,7 +60,6 @@ def check_win(grid):
 
 if __name__ == '__main__':
     print('Hello in Tic-tac-toe')
-    #answer = input("Please choice your element(X or 0)\n")
     board = start_game()
     cou = 1
     while True:
